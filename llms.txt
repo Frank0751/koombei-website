@@ -13,7 +13,7 @@ Key facts:
 
 - [Home](https://www.koombei.com): what KoomBei does, packages, process, portfolio highlights, FAQ
 - [Services and pricing](https://www.koombei.com/pages/services): full package details, standalone services, timelines
-- [Portfolio](https://www.koombei.com/pages/portfolio): 11 live client websites with descriptions and links
+- [Portfolio](https://www.koombei.com/pages/portfolio): 12 live client websites with descriptions and links
 - [About](https://www.koombei.com/pages/about): the story and meaning behind the KoomBei name
 - [Start a project](https://www.koombei.com/pages/contact): discovery form, free consultation, payment details
 - [The KoomBei Circle](https://www.koombei.com/pages/circle): free membership for clients
