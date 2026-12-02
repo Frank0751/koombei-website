@@ -17,9 +17,9 @@
   padding: 22px 5% 0;
 }
 
-.crumbs a { color: var(--midgreen); text-decoration: none; transition: color 0.2s; }
+.crumbs a { color: var(--border); text-decoration: none; transition: color 0.2s; }
 .crumbs a:hover { color: var(--amber); }
-.crumbs [aria-current] { color: var(--night); font-weight: 400; }
+.crumbs [aria-current] { color: var(--lily); font-weight: 400; }
 .crumbs .sep { opacity: 0.45; margin: 0 7px; }
 
 /* Crumbs that sit on a dark hero need the palette flipped. */
@@ -172,7 +172,7 @@
   font-weight: 500;
   letter-spacing: 1px;
   text-transform: uppercase;
-  color: var(--amber);
+  color: var(--green);
 }
 
 /* ── Impact metrics ──────────────── */
@@ -198,7 +198,7 @@
   display: block;
   font-size: 30px;
   font-weight: 700;
-  color: var(--amber);
+  color: var(--green);
   margin-bottom: 6px;
 }
 
@@ -225,7 +225,7 @@
   font-weight: 500;
   letter-spacing: 2px;
   text-transform: uppercase;
-  color: var(--midgreen);
+  color: var(--green);
 }
 
 .cs-ba-col.is-after .cs-ba-tag {
@@ -286,7 +286,7 @@
   font-size: 11px;
   font-style: normal;
   font-weight: 300;
-  color: var(--midgreen);
+  color: var(--green);
 }
 
 .cs-shot img { display: block; width: 100%; height: auto; }
@@ -343,7 +343,7 @@
   font-weight: 500;
   letter-spacing: 2px;
   text-transform: uppercase;
-  color: var(--amber);
+  color: var(--green);
 }
 
 .cs-next h3 { font-size: 17px; font-weight: 700; color: var(--night); margin-bottom: 8px; }
@@ -367,8 +367,8 @@
   font-size: 12px;
   font-weight: 500;
   letter-spacing: 0.4px;
-  color: var(--amber);
-  text-align: left;
+  color: var(--green);
+  text-align: left; min-height: 24px;
 }
 
 .pf-story-btn svg { flex-shrink: 0; transition: transform 0.3s; }
@@ -456,7 +456,7 @@
   font-weight: 500;
   letter-spacing: 2px;
   text-transform: uppercase;
-  color: var(--amber);
+  color: var(--green);
 }
 
 .blog-card h2,
@@ -547,7 +547,8 @@
 
 .post-body strong { font-weight: 500; color: var(--green); }
 
-.post-body a { color: var(--amber); text-decoration: underline; text-underline-offset: 3px; }
+.post-body a { color: var(--green); text-decoration: underline; text-underline-offset: 3px; text-decoration: underline; text-decoration-color: var(--amber); text-underline-offset: 3px;
+}
 
 .post-body ul,
 .post-body ol { margin: 20px 0 0; padding-left: 0; list-style: none; }
@@ -605,7 +606,7 @@
   font-weight: 600;
   letter-spacing: 2px;
   text-transform: uppercase;
-  color: var(--amber);
+  color: var(--green);
 }
 
 .post-callout p { font-size: 14.5px; line-height: 1.85; color: var(--green); }

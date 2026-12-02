@@ -87,6 +87,8 @@
       color: rgba(237,229,153,0.45);
       cursor: pointer;
       padding: 4px;
+      min-width: 28px;
+      min-height: 28px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -174,7 +176,8 @@
       border: 1px solid rgba(199,160,3,0.22);
       color: rgba(199,160,3,0.85);
       font-size: 11px;
-      padding: 4px 10px;
+      padding: 6px 12px;
+      min-height: 28px;
       border-radius: 20px;
       cursor: pointer;
       font-family: 'Ubuntu', sans-serif;

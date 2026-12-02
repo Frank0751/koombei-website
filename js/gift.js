@@ -42,19 +42,43 @@
   var presets     = form.querySelectorAll('.gift-preset');
   var selectedGhs = null;
 
+  /*
+   * aria-pressed carries the selection for screen readers; the .active class
+   * only carries it visually (Nov 2026 UX audit: colour must never be the
+   * only signal).
+   */
+  function pressOnly(chosen) {
+    presets.forEach(function (b) {
+      var on = b === chosen;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  pressOnly(null);
+
   presets.forEach(function (btn) {
     btn.addEventListener('click', function () {
-      presets.forEach(function (b) { b.classList.remove('active'); });
-      btn.classList.add('active');
+      pressOnly(btn);
       selectedGhs = parseInt(btn.dataset.ghs, 10);
       customInput.value = '';
+      if (window.KBSpam) window.KBSpam.clear(form);
     });
   });
 
   customInput.addEventListener('input', function () {
-    presets.forEach(function (b) { b.classList.remove('active'); });
+    pressOnly(null);
     selectedGhs = null;
   });
+
+  /* Inline message instead of alert(); falls back to alert only if the
+     shared helper in js/security.js failed to load. */
+  function say(text, vars) {
+    if (window.KBSpam && window.KBSpam.say) { window.KBSpam.say(form, text, vars); return; }
+    var out = text;
+    if (vars) { for (var k in vars) { out = out.split('{' + k + '}').join(vars[k]); } }
+    alert(out);
+  }
+  function tr(text) { return (window.KBSpam && window.KBSpam.t) ? window.KBSpam.t(text) : text; }
 
   var loaderPromise = null;
   function loadPaystack() {
@@ -81,27 +105,28 @@
 
     var email = emailInput.value.trim();
     var ghs = chosenAmount();
+    if (window.KBSpam) window.KBSpam.clear(form);
 
     if (!email || email.indexOf('@') < 1) {
-      alert('Please enter the email address for your receipt.');
+      say('Please enter the email address for your receipt.');
       emailInput.focus();
       return;
     }
     if (!ghs) {
-      alert('Please pick an amount or enter your own.');
+      say('Please pick an amount or enter your own.');
       return;
     }
     if (ghs < MIN_GHS) {
-      alert('The minimum gift is GHS ' + MIN_GHS + '.');
+      say('The minimum gift is {amount}.', { amount: 'GHS ' + MIN_GHS });
       return;
     }
     if (ghs > MAX_GHS) {
-      alert('That amount is above the online limit. Please email info@koombei.com and we will arrange it directly.');
+      say('That amount is above the online limit. Please email info@koombei.com and we will arrange it directly.');
       return;
     }
 
     var originalText = submitBtn.textContent;
-    submitBtn.textContent = 'Opening secure checkout...';
+    submitBtn.textContent = tr('Opening secure checkout...');
     submitBtn.disabled = true;
 
     function restore() {
@@ -126,7 +151,8 @@
         },
         callback: function () {
           form.style.display = 'none';
-          successBox.style.display = 'block';
+          if (window.KBSpam && window.KBSpam.announce) window.KBSpam.announce(successBox);
+          else successBox.style.display = 'block';
         },
         onClose: restore
       });
@@ -134,7 +160,7 @@
       restore(); // popup is open; the form underneath goes back to normal
     }).catch(function () {
       restore();
-      alert('The payment window could not load. Please check your connection and try again, or email info@koombei.com.');
+      say('The payment window could not load. Please check your connection and try again, or email info@koombei.com.');
     });
   });
 })();

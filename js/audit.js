@@ -16,6 +16,11 @@
   var intro = document.getElementById('auditIntro');
   var busy = false;
 
+  /* Text written from script goes through js/i18n.js like the page copy
+     (Nov 2026 UX audit). Check labels and details come from /api/audit and
+     stay in English. */
+  function t(s) { return (window.KB && window.KB.i18n) ? window.KB.i18n.t(s) : s; }
+
   function el(tag, cls, text) {
     var n = document.createElement(tag);
     if (cls) n.className = cls;
@@ -30,7 +35,7 @@
     out.appendChild(el('div', 'audit-error', message));
   }
 
-  function verdictOf(c) { return c.pass ? 'Pass' : (c.warn ? 'Worth a look' : 'Needs fixing'); }
+  function verdictOf(c) { return t(c.pass ? 'Pass' : (c.warn ? 'Worth a look' : 'Needs fixing')); }
   function markOf(c) { return c.pass ? '✓' : (c.warn ? '!' : '✕'); }
   function stateOf(c) { return c.pass ? 'is-pass' : (c.warn ? 'is-warn' : 'is-fail'); }
 
@@ -47,7 +52,8 @@
     var meta = el('div', 'score-meta');
     meta.appendChild(el('div', 'score-site', data.url));
     meta.appendChild(el('div', 'score-tally',
-      data.passed + ' passed, ' + data.warned + ' worth a look, ' + data.failed + ' needs fixing'));
+      t('{p} passed, {w} worth a look, {f} needs fixing')
+        .split('{p}').join(data.passed).split('{w}').join(data.warned).split('{f}').join(data.failed)));
     var bar = el('div', 'score-bar');
     var fill = el('i');
     bar.appendChild(fill);
@@ -70,7 +76,7 @@
       });
 
       var section = el('div', 'audit-group');
-      section.appendChild(el('h2', null, name));
+      section.appendChild(el('h2', null, t(name)));
       list.forEach(function (c) {
         var row = el('div', 'audit-row ' + stateOf(c));
         row.appendChild(el('span', 'audit-mark', markOf(c)));
@@ -89,13 +95,13 @@
 
     /* What now */
     var next = el('div', 'audit-next');
-    next.appendChild(el('h2', null, data.failed > 0
+    next.appendChild(el('h2', null, t(data.failed > 0
       ? 'Want these fixed properly?'
-      : 'Your foundations are solid. Want to go further?'));
-    next.appendChild(el('p', null, data.failed > 0
+      : 'Your foundations are solid. Want to go further?')));
+    next.appendChild(el('p', null, t(data.failed > 0
       ? 'Every item above is fixable, and most take minutes once you know where to look. Tell us what the site has to do and we will come back within 48 hours.'
-      : 'This checks what a crawler sees on one page. Speed on a real phone, structure across the whole site and being quotable by AI search are the next layer.'));
-    var cta = el('a', 'btn btn-primary', 'Start a conversation');
+      : 'This checks what a crawler sees on one page. Speed on a real phone, structure across the whole site and being quotable by AI search are the next layer.')));
+    var cta = el('a', 'btn btn-primary', t('Start a conversation'));
     cta.href = 'contact.html';
     next.appendChild(cta);
     out.appendChild(next);
@@ -108,14 +114,14 @@
     if (busy) return;
 
     var value = (input.value || '').trim();
-    if (!value) { showError('Enter a website address first.'); input.focus(); return; }
+    if (!value) { showError(t('Enter a website address first.')); input.focus(); return; }
 
     busy = true;
     btn.disabled = true;
-    btn.textContent = 'Auditing...';
+    btn.textContent = t('Auditing...');
     if (intro) intro.hidden = true;
     clear(out);
-    out.appendChild(el('div', 'audit-status', 'Fetching the page, robots.txt and sitemap...'));
+    out.appendChild(el('div', 'audit-status', t('Fetching the page, robots.txt and sitemap...')));
 
     fetch('/api/audit?url=' + encodeURIComponent(value), { headers: { Accept: 'application/json' } })
       .then(function (r) { return r.json(); })
@@ -124,12 +130,12 @@
         render(data);
       })
       .catch(function () {
-        showError('Something went wrong reaching that site. Try again, or email info@koombei.com and we will look at it ourselves.');
+        showError(t('Something went wrong reaching that site. Try again, or email info@koombei.com and we will look at it ourselves.'));
       })
       .finally(function () {
         busy = false;
         btn.disabled = false;
-        btn.textContent = 'Audit my site';
+        btn.textContent = t('Audit my site');
       });
   });
 })();

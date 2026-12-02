@@ -22,6 +22,7 @@
   function acknowledge() {
     try { localStorage.setItem(STORE_KEY, '1'); } catch (e) { /* ignore */ }
     var bar = document.getElementById('kb-consent-bar');
+    document.body.classList.remove('kb-notice-open');
     if (bar) {
       bar.classList.remove('kb-consent-open');
       setTimeout(function () { bar.remove(); }, 300);
@@ -39,6 +40,10 @@
       '<p>We use your approximate location to show prices in your currency and language, and a few local browser settings to remember your preferences. We don\'t sell personal data. <a href="mailto:info@koombei.com">Questions? Email us.</a></p>' +
       '<button type="button" id="kb-consent-ok">Got it</button>';
     document.body.appendChild(bar);
+    // On phones the chat and WhatsApp buttons sit on top of this notice
+    // (Nov 2026 UX audit); CSS hides them only while it is open, and they
+    // come back the moment it is dismissed. They are never removed (rule 9).
+    document.body.classList.add('kb-notice-open');
 
     // Force a reflow before adding the open class so the slide-in transition
     // runs. setTimeout (not requestAnimationFrame) so this still fires if the

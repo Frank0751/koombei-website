@@ -58,11 +58,73 @@
 
     /* Friendly, non-technical message for a blocked (non-bot) submission. */
     message: function (reason) {
-      if (reason === 'fast') return 'Please take a moment to complete the form before submitting.';
-      if (reason === 'cooldown') return 'You just sent this - please wait a few seconds before submitting again.';
-      return 'Please try again.';
+      if (reason === 'fast') return t('Please take a moment to complete the form before submitting.');
+      if (reason === 'cooldown') return t('You just sent this - please wait a few seconds before submitting again.');
+      return t('Please try again.');
+    },
+
+    /*
+     * Inline form messages (Nov 2026 UX audit). These replace alert(): a
+     * pop-up blocks the page, sits nowhere near the problem and skipped the
+     * translations. say() writes into one message area per form, just above
+     * the submit button, announced by screen readers through role="alert".
+     * Pass the English text; it is translated through js/i18n.js, and any
+     * {name} placeholders are filled from vars after translation.
+     */
+    say: function (form, text, vars) {
+      var box = msgBox(form);
+      var out = t(text);
+      if (vars) {
+        for (var k in vars) {
+          if (Object.prototype.hasOwnProperty.call(vars, k)) out = out.split('{' + k + '}').join(vars[k]);
+        }
+      }
+      box.textContent = out;
+      box.hidden = false;
+    },
+
+    clear: function (form) {
+      var box = form.querySelector('[data-form-msg]');
+      if (box) { box.textContent = ''; box.hidden = true; }
+    },
+
+    /* Shared translate helper for scripts that write their own text. */
+    t: t,
+
+    /*
+     * Show a success box so every visitor knows it worked: screen readers get
+     * it through focus (a box that was display:none is not reliably announced
+     * as a live region), sighted visitors through the scroll.
+     */
+    announce: function (el) {
+      if (!el) return;
+      el.style.display = 'block';
+      el.setAttribute('tabindex', '-1');
+      try { el.focus({ preventScroll: true }); } catch (e) { el.focus(); }
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
   };
+
+  /* Translate through js/i18n.js when it is loaded; English otherwise. */
+  function t(s) {
+    return (window.KB && window.KB.i18n) ? window.KB.i18n.t(s) : s;
+  }
+
+  function msgBox(form) {
+    // Its own marker, so it never picks up another .form-msg in the same form
+    // (the contact page's upload note uses that class too).
+    var box = form.querySelector('[data-form-msg]');
+    if (box) return box;
+    box = document.createElement('p');
+    box.className = 'form-msg';
+    box.setAttribute('data-form-msg', '');
+    box.setAttribute('role', 'alert');
+    box.hidden = true;
+    var submit = form.querySelector('[type="submit"]');
+    if (submit && submit.parentNode) submit.parentNode.insertBefore(box, submit);
+    else form.appendChild(box);
+    return box;
+  }
 
   function stampForms() {
     var forms = document.querySelectorAll('form[data-kb-guard]');

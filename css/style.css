@@ -364,7 +364,7 @@ footer {
 .footer-brand-tag {
   font-size: 12px;
   font-weight: 300;
-  color: var(--midgreen);
+  color: var(--border);
   line-height: 1.6;
   margin-bottom: 20px;
 }
@@ -422,7 +422,7 @@ footer {
 .footer-col ul li a {
   font-size: 13px;
   font-weight: 300;
-  color: var(--midgreen);
+  color: var(--border);
   text-decoration: none;
   transition: color 0.2s;
 }
@@ -441,7 +441,7 @@ footer {
 
 .footer-bottom p {
   font-size: 12px;
-  color: var(--midgreen);
+  color: var(--border);
 }
 
 .footer-bottom span {
@@ -800,7 +800,7 @@ nav > .nav-tools { margin-left: auto; }
 
 .kb-picker-item .kb-item-code {
   font-size: 10px;
-  color: var(--midgreen);
+  color: var(--border);
   letter-spacing: 1px;
 }
 
@@ -1017,4 +1017,51 @@ nav > .nav-tools { margin-left: auto; }
 
 @media (prefers-reduced-motion: reduce) {
   #kb-consent-bar { transition: none; }
+}
+
+/* Inline form messages (js/security.js KBSpam.say), replacing alert() - Nov 2026 UX audit.
+   Text colour inherits, so it reads correctly on both light and dark form panels. */
+.form-msg { margin: 0 0 14px; padding: 10px 14px; border-left: 3px solid var(--amber); background: rgba(199,160,3,0.10); border-radius: 6px; font-size: 14px; line-height: 1.6; color: inherit; }
+.form-msg[hidden] { display: none; }
+[tabindex="-1"]:focus { outline: none; }
+
+/* Contrast on light sections (Nov 2026 UX audit). Amber text on --pale or
+   --white measures 2.28 to 2.48:1, which fails WCAG AA even for large text.
+   On dark sections amber passes (about 7:1) and stays. On light sections the
+   accent word turns --green and keeps the gold as an underline, so the brand
+   accent survives without failing contrast. */
+.bg-pale .section-title em,
+.bg-white .section-title em,
+.gift-section .section-title em {
+  color: var(--green);
+  text-decoration: underline;
+  text-decoration-color: var(--amber);
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.18em;
+}
+.bg-pale .section-label,
+.bg-white .section-label { color: var(--green); }
+
+/* Phones: the chat and WhatsApp buttons sit on top of the one-time privacy
+   notice, so they step aside until it is dismissed (js/consent.js). */
+@media (max-width: 600px) {
+  body.kb-notice-open .wa-float,
+  body.kb-notice-open #kb-chat-btn { visibility: hidden; }
+}
+
+/* Footer: "Working worldwide, fully remote" is a statement, not a link. */
+.footer-col ul li .footer-fact { font-size: 13px; font-weight: 300; color: var(--border); }
+
+/* Reduced motion (rule 18, Nov 2026 UX audit): entrance animations such as
+   fadeUp were still playing for visitors whose device asks for less motion.
+   Everything jumps straight to its final state instead. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
 }

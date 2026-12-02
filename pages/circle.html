@@ -228,7 +228,7 @@
     }
     .join-header { background: var(--night); padding: 26px 34px; }
     .join-header h3 { font-size: 18px; font-weight: 600; color: var(--lily); margin-bottom: 4px; }
-    .join-header p { font-size: 12.5px; font-weight: 300; color: var(--midgreen); }
+    .join-header p { font-size: 12.5px; font-weight: 300; color: var(--border); }
     .join-body { padding: 32px 34px; }
     .join-field { margin-bottom: 20px; }
     .join-field label { display: block; font-size: 13px; font-weight: 500; color: var(--night); margin-bottom: 8px; }
@@ -471,7 +471,7 @@
           </label>
           <button type="submit" class="join-submit">Send my login link</button>
           <p class="join-note">We'll email you a secure link. Click it to finish joining. Your membership is reviewed and confirmed within 48 hours.</p>
-          <p class="join-note">Already a member? <a href="members.html" style="color:var(--amber);font-weight:500;">Log in here</a>.</p>
+          <p class="join-note">Already a member? <a href="members.html" style="color:var(--green);font-weight:500;text-decoration:underline;text-decoration-color:var(--amber);text-underline-offset:3px;">Log in here</a>.</p>
           <div class="join-success" id="circleSuccess">Check your email. We've sent you a secure login link. Click it to finish setting up your account. Dream with us. Rise with us.</div>
         </form>
       </div>
@@ -493,7 +493,7 @@
       </div>
       <div class="footer-col"><h4>Pages</h4><ul><li><a href="../index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="services.html">Services</a></li><li><a href="portfolio.html">Portfolio</a></li><li><a href="../blog/index.html">Blog</a></li><li><a href="contact.html">Contact</a></li><li><a href="circle.html">KoomBei Circle</a></li><li><a href="members.html">Member Login</a></li><li><a href="../index.html#gift">Gift KoomBei</a></li></ul></div>
       <div class="footer-col"><h4>Services</h4><ul><li><a href="services.html">Web Design</a></li><li><a href="services.html">Web Development</a></li><li><a href="services.html">Hosting Setup</a></li><li><a href="services.html">Maintenance</a></li></ul></div>
-      <div class="footer-col"><h4>Contact</h4><ul><li><a href="mailto:info@koombei.com">info@koombei.com</a></li><li><a href="contact.html">Discovery form</a></li><li><a href="../index.html#client-stories">Read reviews</a></li><li><a href="#">Working worldwide, fully remote</a></li></ul></div>
+      <div class="footer-col"><h4>Contact</h4><ul><li><a href="mailto:info@koombei.com">info@koombei.com</a></li><li><a href="contact.html">Discovery form</a></li><li><a href="../index.html#client-stories">Read reviews</a></li><li><span class="footer-fact">Working worldwide, fully remote</span></li></ul></div>
     </div>
     <div class="footer-bottom">
       <p>&copy; 2026 <span>KoomBei</span>. All rights reserved.</p>
@@ -533,13 +533,14 @@
       circleForm.addEventListener('submit', async function(e) {
         if (!window.KBAuth) return; // let the Web3Forms fallback submit happen
         e.preventDefault();
+        if (window.KBSpam) window.KBSpam.clear(this);
         const guard = window.KBSpam ? window.KBSpam.check(this) : '';
         if (guard === 'bot') return;
-        if (guard) { alert(window.KBSpam.message(guard)); return; }
+        if (guard) { window.KBSpam.say(this, window.KBSpam.message(guard)); return; }
 
         const btn = this.querySelector('.join-submit');
         const originalText = btn.textContent;
-        btn.textContent = 'Sending...';
+        btn.textContent = window.KBSpam ? window.KBSpam.t('Sending...') : 'Sending...';
         btn.disabled = true;
 
         const email = this.querySelector('input[name="email"]').value.trim();
@@ -556,13 +557,13 @@
           if (error) throw error;
           window.KBAuth.saveDraft(email, fields);
           if (window.KBSpam) window.KBSpam.mark(this);
-          document.getElementById('circleSuccess').style.display = 'block';
           this.reset();
           btn.style.display = 'none';
+          window.KBSpam.announce(document.getElementById('circleSuccess'));
         } catch (err) {
           btn.textContent = originalText;
           btn.disabled = false;
-          alert('Something went wrong sending your login link. Please check the email address and try again.');
+          window.KBSpam.say(this, 'Something went wrong sending your login link. Please check the email address and try again.');
         }
       });
     }

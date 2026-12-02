@@ -301,7 +301,7 @@
     .frank .thumb-url { color: rgba(237,229,153,0.5); }
     .andrews .thumb-url { color: rgba(90,143,185,0.6); }
     .tcs .thumb-url { color: rgba(172,225,175,0.6); }
-    .coming .thumb-url { color: rgba(237,229,153,0.3); }
+    .coming .thumb-url { color: var(--border); }
     .takaki .thumb-url { color: rgba(111,207,151,0.55); }
 
     .thumb-badge { position: absolute; top: 16px; right: 16px; padding: 4px 10px; border-radius: 20px; font-size: 10px; font-weight: 500; letter-spacing: 0.5px; }
@@ -309,7 +309,7 @@
     .badge-progress { background: rgba(199,160,3,0.2); color: var(--amber); }
 
     .portfolio-info { padding: 30px; }
-    .portfolio-tag { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--amber); margin-bottom: 8px; display: block; }
+    .portfolio-tag { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--green); margin-bottom: 8px; display: block; }
     .portfolio-info h3 { font-size: 18px; font-weight: 600; color: var(--night); margin-bottom: 8px; }
     .portfolio-info p { font-size: 13px; font-weight: 300; color: var(--green); line-height: 1.9; margin-bottom: 16px; }
     .portfolio-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
@@ -337,7 +337,7 @@
     .coming-card:hover .coming-icon { border-color: rgba(199,160,3,0.6); transform: scale(1.05); }
 
     .coming-card h3 { font-size: 18px; font-weight: 600; color: var(--lily); margin-bottom: 8px; }
-    .coming-card p { font-size: 13px; font-weight: 300; color: var(--midgreen); line-height: 1.9; margin-bottom: 20px; max-width: 300px; }
+    .coming-card p { font-size: 13px; font-weight: 300; color: var(--border); line-height: 1.9; margin-bottom: 20px; max-width: 300px; }
 
     /* ── STATS ── */
     .stats-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 28px; margin-top: 48px; }
@@ -353,7 +353,7 @@
 
     .stat-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(21,31,30,0.1); border-color: rgba(199,160,3,0.3); }
 
-    .stat-num { font-family: 'Ubuntu', sans-serif; font-size: 36px; font-weight: 700; color: var(--amber); line-height: 1; }
+    .stat-num { font-family: 'Ubuntu', sans-serif; font-size: 36px; font-weight: 700; color: var(--green); line-height: 1; }
     .stat-label { font-size: 12px; font-weight: 300; color: var(--green); margin-top: 6px; }
 
     /* ── ANIMATIONS ── */
@@ -610,7 +610,7 @@
           <h3>Joseph M.D. Johnson</h3>
           <p>A professional portfolio website currently in development for a corporate consultant based in Liberia. A clean, modern personal site designed to showcase work, experience, and personal brand to the world.</p>
           <div class="portfolio-meta"><span class="meta-tag">HTML/CSS/JS</span><span class="meta-tag">Vercel</span><span class="meta-tag">Custom domain</span></div>
-          <div class="portfolio-links"><span class="btn" style="font-size:12px;padding:9px 18px;background:var(--pale);color:var(--midgreen);cursor:default;">Launching soon</span></div>
+          <div class="portfolio-links"><span class="btn" style="font-size:12px;padding:9px 18px;background:var(--pale);color:var(--green);cursor:default;">Launching soon</span></div>
         </div>
       </div>
       <div class="portfolio-item fade-in" data-cat="tech">
@@ -756,7 +756,7 @@
   <section style="background:var(--amber);padding:100px 5%;text-align:center;position:relative;overflow:hidden;" class="fade-in">
     <div style="position:absolute;top:-60px;right:-60px;width:240px;height:240px;border-radius:50%;background:rgba(21,31,30,0.08);"></div>
     <h2 style="font-size:36px;font-weight:700;color:var(--night);margin-bottom:14px;position:relative;z-index:1;">Ready to join the portfolio?</h2>
-    <p style="font-size:15px;font-weight:300;color:var(--green);margin-bottom:32px;max-width:480px;margin-left:auto;margin-right:auto;position:relative;z-index:1;">Tell us about your project and we will build something you are proud to show the world.</p>
+    <p style="font-size:15px;font-weight:300;color:var(--night);margin-bottom:32px;max-width:480px;margin-left:auto;margin-right:auto;position:relative;z-index:1;">Tell us about your project and we will build something you are proud to show the world.</p>
     <a href="contact.html" class="btn btn-dark" style="position:relative;z-index:1;">Start your project</a>
   </section>
 
@@ -775,7 +775,7 @@
       </div>
       <div class="footer-col"><h4>Pages</h4><ul><li><a href="../index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="services.html">Services</a></li><li><a href="portfolio.html">Portfolio</a></li><li><a href="../blog/index.html">Blog</a></li><li><a href="contact.html">Contact</a></li><li><a href="circle.html">KoomBei Circle</a></li><li><a href="members.html">Member Login</a></li><li><a href="../index.html#gift">Gift KoomBei</a></li></ul></div>
       <div class="footer-col"><h4>Services</h4><ul><li><a href="services.html">Web Design</a></li><li><a href="services.html">Web Development</a></li><li><a href="services.html">Hosting Setup</a></li><li><a href="services.html">Maintenance</a></li></ul></div>
-      <div class="footer-col"><h4>Contact</h4><ul><li><a href="mailto:info@koombei.com">info@koombei.com</a></li><li><a href="contact.html">Discovery form</a></li><li><a href="../index.html#client-stories">Read reviews</a></li><li><a href="#">Working worldwide, fully remote</a></li></ul></div>
+      <div class="footer-col"><h4>Contact</h4><ul><li><a href="mailto:info@koombei.com">info@koombei.com</a></li><li><a href="contact.html">Discovery form</a></li><li><a href="../index.html#client-stories">Read reviews</a></li><li><span class="footer-fact">Working worldwide, fully remote</span></li></ul></div>
     </div>
     <div class="footer-bottom">
       <p>&copy; 2026 <span>KoomBei</span>. All rights reserved.</p>
